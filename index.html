@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الذكاء الاصطناعي في حياتنا</title>
+    <!-- إضافة خطوط جوجل -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- إضافة أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* الهيدر */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,170.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-repeat: no-repeat;
+            background-position: bottom;
+            background-size: cover;
+            opacity: 0.5;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+            animation: fadeInDown 1s ease;
+        }
+
+        header p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+            position: relative;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        /* شريط التنقل */
+        nav {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav ul li a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #764ba2;
+            transition: width 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #764ba2;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* بطاقات المقدمة */
+        .intro {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .intro h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .intro h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .intro p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* شبكة البطاقات */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card i {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* قسم التطبيقات */
+        .applications {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .applications h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        .apps-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .app-item {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s;
+        }
+
+        .app-item:hover {
+            transform: scale(1.05);
+        }
+
+        .app-item i {
+            font-size: 1.3rem;
+        }
+
+        /* جدول المقارنة */
+        .comparison {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .comparison h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #f8f9fa;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #f1f3f5;
+        }
+
+        .positive {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .negative {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        /* قسم المستقبل */
+        .future {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 60px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .future h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .future p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* الفوتر */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 1rem;
+        }
+
+        /* الرسوم المتحركة */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* التجاوب مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+
+            header p {
+                font-size: 1.1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .intro h2, .applications h2, .comparison h2, .future h2 {
+                font-size: 2rem;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 10px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>الذكاء الاصطناعي</h1>
+        <p>ثورة تكنولوجية تغير حياتنا اليومية نحو الأفضل</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#importance">الأهمية</a></li>
+            <li><a href="#applications">التطبيقات</a></li>
+            <li><a href="#future">المستقبل</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="home" class="intro">
+            <h2>مرحباً بكم في عالم الذكاء الاصطناعي</h2>
+            <p>الذكاء الاصطناعي لم يعد مجرد خيال علمي، بل أصبح جزءاً لا يتجزأ من حياتنا اليومية. من الهواتف الذكية إلى السيارات ذاتية القيادة، الذكاء الاصطناعي يغير الطريقة التي نعيش ونعمل بها.</p>
+        </section>
+
+        <section id="importance" class="cards-grid">
+            <div class="card">
+                <i class="fas fa-robot"></i>
+                <h3>الأتمتة الذكية</h3>
+                <p>توفير الوقت والجهد من خلال أتمتة المهام الروتينية والمتكررة، مما يتيح للبشر التركيز على الإبداع والابتكار.</p>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-chart-line"></i>
+                <h3>تحليل البيانات</h3>
+                <p>معالجة كميات هائلة من البيانات في ثوانٍ واستخراج أنماط ورؤى قيمة تساعد في اتخاذ قرارات أفضل.</p>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-stethoscope"></i>
+                <h3>الرعاية الصحية</h3>
+                <p>تشخيص الأمراض بدقة عالية، تطوير أدوية جديدة، وتحسين جودة الرعاية الصحية للمرضى.</p>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>التعليم المخصص</h3>
+                <p>توفير تجارب تعليمية مخصصة لكل طالب حسب مستواه وقدراته، مع تحسين طرق التدريس.</p>
+            </div>
+        </section>
+
+        <section id="applications" class="applications">
+            <h2>تطبيقات يومية للذكاء الاصطناعي</h2>
+            <div class="apps-list">
+                <div class="app-item"><i class="fab fa-google"></i> محرك بحث جوجل</div>
+                <div class="app-item"><i class="fab fa-amazon"></i> توصيات أمازون</div>
+                <div class="app-item"><i class="fab fa-netflix"></i> نيتفليكس</div>
+                <div class="app-item"><i class="fas fa-assistive-listening-systems"></i> المساعدات الصوتية</div>
+                <div class="app-item"><i class="fas fa-map-marked-alt"></i> خرائط جوجل</div>
+                <div class="app-item"><i class="fas fa-camera"></i> الكاميرات الذكية</div>
+            </div>
+        </section>
+
+        <section class="comparison">
+            <h2>الذكاء الاصطناعي: الإيجابيات والتحديات</h2>
+            <table>
+                <tr>
+                    <th>الإيجابيات</th>
+                    <th>التحديات</th>
+                </tr>
+                <tr>
+                    <td class="positive"><i class="fas fa-check"></i> زيادة الإنتاجية والكفاءة</td>
+                    <td class="negative"><i class="fas fa-times"></i> مخاوف الخصوصية والأمان</td>
+                </tr>
+                <tr>
+                    <td class="positive"><i class="fas fa-check"></i> تحسين دقة التشخيص الطبي</td>
+                    <td class="negative"><i class="fas fa-times"></i> تأثير سلبي على بعض الوظائف</td>
+                </tr>
+                <tr>
+                    <td class="positive"><i class="fas fa-check"></i> تخصيص التجارب والخدمات</td>
+                    <td class="negative"><i class="fas fa-times"></i> تحيز محتمل في الخوارزميات</td>
+                </tr>
+                <tr>
+                    <td class="positive"><i class="fas fa-check"></i> اكتشافات علمية أسرع</td>
+                    <td class="negative"><i class="fas fa-times"></i> تكاليف تطوير عالية</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="future" class="future">
+            <h2>مستقبل الذكاء الاصطناعي</h2>
+            <p>يتوقع الخبراء أن يستمر الذكاء الاصطناعي في التطور والتأثير على جميع جوانب حياتنا. من السيارات ذاتية القيادة إلى المدن الذكية، المستقبل يعد بمزيد من الابتكارات المذهلة.</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">$15.7T</span>
+                    <span class="stat-label">مساهمة في الاقتصاد العالمي بحلول 2030</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">70%</span>
+                    <span class="stat-label">من الشركات ستستخدم الذكاء الاصطناعي</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">97M</span>
+                    <span class="stat-label">وظيفة جديدة ستظهر بحلول 2025</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+        </div>
+        <p>© 2026 جميع الحقوق محفوظة - موقع الذكاء الاصطناعي في حياتنا</p>
+        <p>صمم بكل ❤️ لنشر الوعي بأهمية الذكاء الاصطناعي</p>
+    </footer>
+</body>
+</html>
